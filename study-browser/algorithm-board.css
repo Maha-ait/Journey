@@ -1,0 +1,89 @@
+.algo-board {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.algo-board .lab-row strong { color: var(--text); }
+.algo-instruction { min-height: 2.9em; }
+.algo-array, .algo-graph {
+  position: relative;
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.algo-array {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  gap: 4px;
+  padding: 12px 5px 28px;
+}
+.algo-node {
+  position: relative;
+  min-width: 0;
+  max-width: 52px;
+  flex: 1;
+  height: 45px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--bg);
+  box-shadow: 0 2px 0 var(--border);
+}
+.algo-node small {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.algo-node:disabled { opacity: 1; }
+.algo-node.out { opacity: .42; text-decoration: line-through; box-shadow: none; }
+.algo-node.hot { border-color: var(--primary); background: var(--selected); box-shadow: 0 2px 0 var(--primary); }
+.algo-node.settled { border-color: var(--good); color: var(--good); background: var(--good-bg); }
+.algo-node:enabled:hover, .algo-node:focus-visible { color: white; background: var(--primary); }
+.algo-graph {
+  height: 218px;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.algo-graph svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+.algo-graph line { stroke: var(--muted); stroke-width: 1.5; }
+.algo-graph line.active { stroke: var(--primary); stroke-width: 3; }
+.algo-graph .algo-node, .algo-weight { position: absolute; transform: translate(-50%, -50%); }
+.algo-graph .algo-node { width: 40px; height: 40px; border-radius: 50%; }
+.algo-weight, .algo-graph small {
+  padding: 0 5px;
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--toolbar);
+  font-weight: 700;
+}
+.algo-trail { font: 13px/1.5 Consolas, monospace; }
+.algo-board .action-row > * { flex: 1; min-width: 0; }
+.algo-board .secondary { padding-inline: 6px; font-size: 13px; }
+.algo-board input { padding: 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+@media (prefers-reduced-motion: no-preference) {
+  .algo-node { transition: background-color 120ms, box-shadow 120ms; }
+  .algo-node:enabled:active { scale: .94; }
+}
+.algo-node .algo-link {
+  top: auto;
+  bottom: calc(100% + 5px);
+  white-space: nowrap;
+  font-weight: 700;
+}
+.algo-array:has(.algo-link) { padding-top: 28px; }
+.algo-editor { font-size: 13px; }
+.algo-editor > :not(summary) { display: block; margin-top: 5px; }
+.algo-editor input { width: 100%; }

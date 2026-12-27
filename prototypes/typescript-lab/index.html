@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1720">
+  <title>TS Command Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TS Command Lab home">
+      <span class="brand-mark" aria-hidden="true">TS</span>
+      <span>
+        <strong>Command Lab</strong>
+        <small>typescript · three commands</small>
+      </span>
+    </a>
+    <div class="top-status">
+      <span class="pulse" aria-hidden="true"></span>
+      <span id="status-text">Terminal ready</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="left-column">
+      <section class="panel terminal-panel" aria-labelledby="terminal-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">01 / PRACTISE</p>
+            <h1 id="terminal-title">The command bench</h1>
+          </div>
+          <button id="clear-terminal" class="ghost" type="button">Clear</button>
+        </div>
+
+        <div class="project-bar">
+          <span class="project-dot" aria-hidden="true"></span>
+          <span>src/index.ts</span>
+          <span class="project-sep">·</span>
+          <span id="tsconfig-state">no tsconfig</span>
+          <span class="project-sep">·</span>
+          <span id="watch-state">watch off</span>
+        </div>
+
+        <div id="terminal" class="terminal" role="log" aria-live="polite" aria-label="Terminal output"></div>
+
+        <form id="terminal-form" class="terminal-form">
+          <label class="prompt" for="command-input">ts-lab $</label>
+          <input id="command-input" type="text" autocomplete="off" spellcheck="false" placeholder="type help, or one of the commands" aria-label="Terminal command">
+          <button type="submit" class="run" aria-label="Run command">Run</button>
+        </form>
+
+        <div class="progress-row">
+          <span>Commands tried</span>
+          <span id="command-progress">0 / 3</span>
+        </div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+      </section>
+
+      <section class="panel command-panel" aria-labelledby="command-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">03 / REFERENCE</p>
+            <h2 id="command-title">Three commands</h2>
+          </div>
+          <span class="caption">click to fill the terminal</span>
+        </div>
+        <div class="command-grid">
+          <button class="command-card" type="button" data-command="tsc --init">
+            <span class="command-number">01</span>
+            <code>tsc --init</code>
+            <span>Create a tsconfig.json project file.</span>
+            <b>start here</b>
+          </button>
+          <button class="command-card" type="button" data-command="tsc --watch">
+            <span class="command-number">02</span>
+            <code>tsc --watch</code>
+            <span>Compile again whenever a file changes.</span>
+            <b>stay running</b>
+          </button>
+          <button class="command-card" type="button" data-command="tsc --noEmit">
+            <span class="command-number">03</span>
+            <code>tsc --noEmit</code>
+            <span>Check types without writing JavaScript.</span>
+            <b>check only</b>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="right-column">
+      <section class="panel lesson-panel" aria-labelledby="lesson-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">02 / CHECK</p>
+            <h2 id="lesson-title">The lesson</h2>
+          </div>
+          <span id="ai-source" class="source-pill">built-in</span>
+        </div>
+
+        <div id="ai-setup" class="ai-setup">
+          <p class="muted">Gemini 3.5 Flash-Lite is the primary builder. Ollama Qwen3 8B is the fallback. No key? It still builds from the built-in lab.</p>
+          <label class="field">
+            <span>Free Gemini API key</span>
+            <input id="gemini-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste an AI Studio key">
+          </label>
+          <div class="action-row">
+            <button id="save-key" class="primary" type="button">Connect key</button>
+            <a class="text-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a free key</a>
+          </div>
+        </div>
+
+        <div id="ai-build" class="ai-build" hidden>
+          <button id="build-lab" class="primary" type="button">Build lesson with Gemini</button>
+          <span id="ai-model" class="caption"></span>
+        </div>
+        <p id="ai-message" class="caption" role="status"></p>
+        <p id="ai-error" class="error" role="alert" hidden></p>
+        <div id="lab-output" class="lab-output"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Deterministic terminal · AI writes the lesson · local-first fallback</span>
+    <span>TS Command Lab v0.1</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

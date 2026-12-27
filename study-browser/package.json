@@ -1,0 +1,19 @@
+{
+  "name": "study-browser",
+  "productName": "Study Browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Windows browser with a built-in study sidebar.",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test-lab.cjs test-algorithm.cjs test-workshop.cjs test-simulation.cjs test-coverage.cjs",
+    "test:browser": "electron test-browser.cjs"
+  },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0"
+  },
+  "devDependencies": {
+    "electron": "45.2.2"
+  }
+}

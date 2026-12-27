@@ -1,0 +1,10 @@
+{
+  "name": "bench-chem-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small deterministic acid-base and salts lab with an optional free-model tutor.",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node test-chem.cjs"
+  }
+}

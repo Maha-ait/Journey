@@ -1,0 +1,45 @@
+.sim-stage { border-radius: 15px; background:#222144; color:#f9faff; padding:12px; }
+.sim-header { display:flex; gap:12px; align-items:center; justify-content:space-between; margin:0 5px 12px; }
+.sim-measure { min-width:0; overflow-wrap:anywhere; display:grid; gap:2px; }
+.sim-measure:last-child { text-align:right; color:#88efdc; }
+.sim-measure span { font-size:12px; }
+.sim-measure strong { font-size:20px; font-variant-numeric:tabular-nums; }
+.sim-header canvas { width:32%; max-width:215px; flex-shrink:0; }
+.sim-deck { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(137px,100%),1fr)); gap:8px; }
+.sim-object { --ink:#5843bf; --wash:#e8e3ff; background:#fcfcff; border-radius:9px; color:#20233c; display:flex; align-items:center; flex-direction:column; gap:6px; padding:10px 8px 5px; text-align:center; overflow-wrap:anywhere; }
+.sim-color-1 { --ink:#08736f; --wash:#cdf2e7; }
+.sim-color-2 { --ink:#a14323; --wash:#ffe4cc; }
+.sim-color-3 { --ink:#275aab; --wash:#dceaff; }
+.sim-color-4 { --ink:#952755; --wash:#ffdeeb; }
+.sim-name { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:650; max-width:100%; }
+.sim-icon { font-size:20px; }
+.sim-object strong { font-size:20px; font-variant-numeric:tabular-nums; }
+.sim-delta { height:1.4em; font-size:12px; font-weight:650; color:var(--ink); }
+.sim-art { margin:auto; position:relative; width:92%; min-height:14px; }
+.sim-fill { border-radius:inherit; background:var(--ink); }
+.sim-tank { height:78px; width:58px; background:var(--wash); border:2px solid var(--ink); border-top:0; border-radius:0 0 10px 10px; }
+.sim-tank .sim-fill { position:absolute; width:100%; left:0; bottom:0; }
+.sim-tank::after { content:''; position:absolute; inset:0 0 0 auto; width:13px; background:repeating-linear-gradient(0deg, #fff9 0 2px, transparent 2px 15px); }
+.sim-track,.sim-switch:has(.sim-fill) { height:13px; width:75%; background:var(--wash); border-radius:8px; }
+.sim-track .sim-fill,.sim-switch .sim-fill { height:100%; }
+.sim-marker { position:absolute; top:50%; transform:translate(-50%,-50%); font-size:26px; }
+.sim-dial { background:conic-gradient(var(--ink) var(--amount),var(--wash) var(--amount)); width:80px; height:80px; border-radius:50%; }
+.sim-dial::after { content:''; position:absolute; inset:13px; background:#fcfcff; border-radius:50%; }
+.sim-tokens,.sim-switch { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; align-content:center; min-height:72px; }
+.sim-token { height:18px; width:18px; font-size:14px; border-radius:6px; background:var(--wash); }
+.sim-state { padding:5px 8px; font-weight:600; font-size:13px; border-radius:6px; color:var(--ink); background:var(--wash); }
+.sim-on { background:var(--ink); color:white; }
+.sim-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); gap:7px; }
+.sim-actions button { overflow-wrap:anywhere; }
+.sim-status { font-size:13px; color:var(--muted); }
+.sim-rules,.sim-log { overflow-wrap:anywhere; }
+.sim-rules summary,.sim-log summary { font-weight:600; }
+.sim-rules p,.sim-rules blockquote { margin-top:5px; }
+.sim-rule { padding:10px 0; border-top:1px solid var(--border); margin-top:8px; font-size:14px; }
+.sim-table { overflow-x:auto; }
+.sim-table table { table-layout:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .sim-fill { transition:width .25s ease-out,height .25s ease-out; }
+  .sim-marker { transition:left .25s ease-out; }
+  .sim-state,.sim-token { transition:background-color .15s ease-out; }
+}

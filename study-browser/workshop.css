@@ -1,0 +1,29 @@
+.workshop, .graph-details { min-width: 0; }
+.science-scene, .graph-plot { display: block; width: 100%; border-radius: 10px; }
+.graph-plot { touch-action: none; cursor: crosshair; }
+.graph-details summary { font-weight: 600; padding: 8px 0; }
+.graph-fields { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.graph-fields label { min-width: 0; }
+.graph-fields .lab-row input[type=number] { width: 70px; }
+.graph-fields .lab-row::before { display:none; }
+.graph-tools button, .graph-tools select { font-size:13px; padding:6px 10px; }
+.graph-fields label::before { content: ""; margin-right:6px; display: inline-block; width: 12px; height: 4px; background: #5142c4; vertical-align: middle; }
+.graph-fields label + label::before { background: #00836e; }
+.graph-fields input, .map-nodes input { padding: 8px; width: 100%; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; }
+.map-nodes { text-align:center; display:grid; justify-items:center; gap:3px; }
+.map-nodes input { text-align: center; }
+.map-nodes input:nth-child(3) { width: 80%; border-style: dashed; }
+.map-tray { display:flex; flex-wrap:wrap; gap:5px; }
+.map-tray button { padding: 5px 8px; font-size: 13px; max-width: 100%; overflow-wrap:anywhere; }
+.instrument { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; background:var(--selected); border-radius:8px; padding: 9px 12px; }
+.bench-control { display: grid; gap: 4px; font-variant-numeric:tabular-nums; }
+.bench-log { display:grid; gap:4px; }
+.bench-log:empty { display:none; }
+.bench-log p:first-child { color: var(--text); }
+#learn-view .lab-preview { resize: vertical; max-width:100%; min-height:120px; margin-inline:auto; }
+#learn-view .lab-row select, .graph-details .action-row select { width:auto; }
+.sidebar-body { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .workshop button { transition: transform 150ms ease-out; }
+  .workshop button:enabled:active { transform: scale(.96); }
+}

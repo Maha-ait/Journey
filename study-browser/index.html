@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' about:; img-src data:; form-action 'none'; base-uri 'none'">
+  <title>Study Browser</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="algorithm-board.css">
+  <link rel="stylesheet" href="workshop.css">
+  <link rel="stylesheet" href="simulation.css">
+  <link rel="stylesheet" href="socratic.css">
+  <script defer src="quiz-engine.js"></script>
+  <script defer src="languages.js"></script>
+  <script defer src="lesson-path.js"></script>
+  <script defer src="lesson-practice.js"></script>
+  <script defer src="lab-checks.js"></script>
+  <script defer src="simulation.js"></script>
+  <script defer src="simulation-board.js"></script>
+  <script defer src="science.js"></script>
+  <script defer src="balance.js"></script>
+  <script defer src="science-board.js"></script>
+  <script defer src="algorithm-board.js"></script>
+  <script defer src="graph-board.js"></script>
+  <script defer src="workshop.js"></script>
+  <script defer src="lab-tools.js"></script>
+  <script defer src="lab-boards.js"></script>
+  <script defer src="lab-view.js"></script>
+  <script defer src="socratic.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <header class="browser-chrome">
+    <div class="tab-row">
+      <div class="brand-mark" title="Study Browser" aria-hidden="true">S</div>
+      <div id="tabs" class="tabs" aria-label="Browser tabs"></div>
+      <button id="new-tab" class="icon" title="New tab (Ctrl+T)" aria-label="New tab">+</button>
+    </div>
+    <div class="toolbar">
+      <button id="back" class="icon" title="Back" aria-label="Back">←</button>
+      <button id="forward" class="icon" title="Forward" aria-label="Forward">→</button>
+      <button id="reload" class="icon" title="Reload" aria-label="Reload">↻</button>
+      <form id="address-form" class="address-form">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        <input id="address" type="text" aria-label="Address or search" placeholder="Search or enter a website" autocomplete="off" spellcheck="false">
+      </form>
+      <button id="toggle-sidebar" class="sidebar-toggle" aria-expanded="true" aria-controls="sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg> Study
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main class="page" id="page">
+      <div id="home" class="home">
+        <span class="eyebrow">STUDY BROWSER</span>
+        <h1>A place to read<br>and remember.</h1>
+        <p>Open a page or paste a passage in Learn. Run code, work through a problem or interpret a poem in a lab built from your reading.</p>
+        <div class="home-actions">
+          <button id="open-example" class="primary">Open a sample article</button>
+          <button id="sample-quiz" class="secondary">Try a sample quiz</button>
+        </div>
+        <div class="focus-label"><span></span> Focus mode · Instagram and Snapchat are blocked</div>
+      </div>
+      <div id="page-notice" class="home" hidden>
+        <span id="notice-label" class="eyebrow"></span>
+        <h1 id="notice-title"></h1>
+        <p id="notice-message"></p>
+        <button id="dismiss-notice" class="secondary">Go back</button>
+      </div>
+    </main>
+
+    <aside id="sidebar" aria-label="Study sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-title"><strong>Study</strong><button id="close-sidebar" class="icon" title="Close sidebar" aria-label="Close sidebar">×</button></div>
+        <nav id="study-nav" aria-label="Study views">
+          <button data-view="learn" aria-current="page">Learn</button>
+          <button data-view="quiz">Quiz</button>
+          <button data-view="chat">Chat</button>
+          <button data-view="history">History</button>
+          <button data-view="settings">Settings</button>
+        </nav>
+      </div>
+      <div class="sidebar-body">
+        <section id="learn-view" aria-label="Lab from text"></section>
+        <section id="quiz-view" aria-label="Quiz" hidden>
+          <div id="quiz-content"></div>
+          <div id="compiler-view" aria-labelledby="compiler-heading" hidden>
+            <button id="return-to-quiz" type="button" class="text-button">Return to quiz</button>
+            <h2 id="compiler-heading" tabindex="-1"></h2>
+            <p id="compiler-task"></p>
+            <div class="action-row compiler-actions">
+              <button id="code-run" type="button" class="primary">Compile &amp; run</button>
+              <button id="code-hint" type="button" class="secondary">Hint</button>
+              <button id="code-answer" type="button" class="secondary">Answer</button>
+            </div>
+            <p class="caption">Hint and Answer share the task, code, test case and results with Gemini when connected, or with local Ollama.</p>
+            <p id="code-status" class="caption" role="status"></p>
+            <div class="compiler-fields">
+              <label for="code-source">Source code</label>
+              <textarea id="code-source" rows="8" maxlength="22000" wrap="off" spellcheck="false" autocomplete="off" placeholder="Write your solution here"></textarea>
+            </div>
+            <details class="compiler-test-case">
+              <summary>Test input and expected result</summary>
+              <div class="compiler-fields">
+                <label id="code-input-label" for="code-input">Program input</label>
+                <textarea id="code-input" rows="2" maxlength="4000" spellcheck="false" autocomplete="off"></textarea>
+                <label for="code-expected">Expected result</label>
+                <textarea id="code-expected" rows="2" maxlength="1000" autocomplete="off" placeholder="What should your solution do?"></textarea>
+              </div>
+            </details>
+            <div id="code-results" hidden>
+              <h3>Output</h3>
+              <pre id="code-output" tabindex="0" aria-label="Compiler and program output"></pre>
+              <button id="code-line" type="button" class="text-button" hidden></button>
+            </div>
+            <iframe id="code-preview" sandbox="" title="HTML or CSS preview" hidden></iframe>
+            <div id="code-feedback" class="message" aria-live="polite" hidden></div>
+          </div>
+        </section>
+        <section id="chat-view" aria-label="Chat" hidden>
+          <div id="chat-source" class="source-card"></div>
+          <div id="chat-messages" aria-live="polite" class="messages"></div>
+          <form id="chat-form" class="chat-form">
+            <label for="chat-input">Ask about this page</label>
+            <textarea id="chat-input" rows="3" maxlength="2000" placeholder="What is the main idea?"></textarea>
+            <button id="send-chat" type="submit" class="primary">Send</button>
+          </form>
+          <p class="caption">Chat shares this page and the conversation with Gemini when connected, or with local Ollama.</p>
+        </section>
+        <section id="history-view" aria-label="Quiz history" hidden></section>
+        <section id="settings-view" aria-label="Settings" hidden>
+          <h2>Lab and tutor models</h2>
+          <p class="muted" id="local-status"></p>
+          <button type="button" class="text-button" id="refresh-ai">Check Ollama</button>
+          <p class="muted" id="settings-status"></p>
+          <form id="settings-form" class="settings-form" autocomplete="off">
+            <label for="api-key">Gemini API key</label>
+            <input id="api-key" type="password" autocomplete="off" maxlength="300" required>
+            <label for="model">Model</label>
+            <input id="model" type="text" maxlength="90" autocomplete="off" spellcheck="false" required>
+            <button id="start-study" class="primary">Connect Gemini</button>
+          </form>
+          <div class="settings-links">
+            <button id="get-key" class="text-button">Open Google AI Studio</button>
+            <button id="end-study" class="secondary" hidden>End study session</button>
+          </div>
+          <p id="settings-message" role="status" class="caption"></p>
+          <hr>
+          <h2>Learner profile</h2>
+          <p id="profile-summary" class="muted"></p>
+          <div class="action-row">
+            <button id="edit-profile" class="secondary" type="button">Edit profile</button>
+            <button id="reset-profile" class="text-button" type="button">Reset local profile</button>
+          </div>
+          <hr>
+          <h2>Focus list</h2>
+          <p class="muted">Instagram and Snapchat are always blocked in Study Browser.</p>
+        </section>
+      </div>
+      <div id="question-footer" class="question-footer" hidden>
+        <button id="next-question" class="primary" type="button">Next question</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="welcome" class="welcome" hidden>
+    <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome-brand" aria-hidden="true">S</div>
+      <p class="eyebrow">STUDY BROWSER</p>
+      <h1 id="welcome-title">Make this place yours.</h1>
+      <p id="welcome-copy" class="muted">Set up a local learner profile. It stays on this device.</p>
+      <div id="welcome-progress" class="welcome-progress" aria-hidden="true">
+        <span data-step-dot="0"></span>
+        <span data-step-dot="1"></span>
+        <span data-step-dot="2"></span>
+      </div>
+      <form id="welcome-form">
+        <section class="welcome-step" data-step="0">
+          <label for="welcome-name">What should we call you?</label>
+          <input id="welcome-name" type="text" maxlength="40" autocomplete="nickname" placeholder="Your name or nickname">
+          <p class="caption">This profile is stored locally. No account is created.</p>
+        </section>
+        <section class="welcome-step" data-step="1" hidden>
+          <fieldset>
+            <legend>What do you want to accomplish?</legend>
+            <div id="welcome-goals" class="welcome-options"></div>
+          </fieldset>
+        </section>
+        <section class="welcome-step" data-step="2" hidden>
+          <fieldset>
+            <legend>How much time can you give most days?</legend>
+            <div id="welcome-times" class="welcome-options compact"></div>
+          </fieldset>
+          <fieldset>
+            <legend>How should reviews work?</legend>
+            <div id="welcome-spacing" class="welcome-options"></div>
+          </fieldset>
+        </section>
+        <p id="welcome-error" class="error" role="alert" hidden></p>
+        <div class="welcome-actions">
+          <button id="welcome-back" class="text-button" type="button">Back</button>
+          <button id="welcome-next" class="primary" type="submit">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

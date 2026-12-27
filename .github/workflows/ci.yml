@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  study-browser:
+    name: Study Browser tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: study-browser
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: study-browser/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+  prototypes:
+    name: Prototype checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Chemistry lab model check
+        run: node prototypes/chem-lab/test-chem.cjs
+
+      - name: TypeScript lab syntax check
+        run: |
+          node --check prototypes/typescript-lab/server.cjs
+          node --check prototypes/typescript-lab/app.js
